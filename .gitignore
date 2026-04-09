@@ -1,0 +1,39 @@
+# Output files (regenerated each run)
+output/charts/*.png
+output/data/*.csv
+output/data/*.xlsx
+
+# Keep the output directories
+!output/charts/.gitkeep
+!output/data/.gitkeep
+
+# Manual data uploads (user-specific, may contain large files)
+manual_data/*.csv
+manual_data/*.xlsx
+manual_data/*.xls
+!manual_data/README.md
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# API keys should never be committed - but config.yaml is tracked
+# because it contains useful defaults. The api_key field is empty by default.

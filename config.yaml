@@ -1,0 +1,45 @@
+# =============================================================================
+# Financial Services Data Analysis - Configuration
+# =============================================================================
+# Edit the settings below to customise what data is fetched and analysed.
+# Lines starting with # are comments and are ignored.
+# =============================================================================
+
+# NOMIS API Settings
+# Register for a free API key at: https://www.nomisweb.co.uk/myaccount/userjoin.asp
+# Paste your API key between the quotes below.
+nomis:
+  api_key: ""
+  base_url: "https://www.nomisweb.co.uk/api/v01"
+
+# Which NOMIS datasets to fetch
+datasets:
+  bres: true       # Business Register and Employment Survey (employment figures)
+  idbr: true       # Interdepartmental Business Register (business/enterprise counts)
+
+# SIC codes to analyse (financial services and related professional services)
+# Uses 3-digit codes where available, 2-digit otherwise
+sic_codes:
+  - "64.1"   # Monetary intermediation (banking)
+  - "64.3"   # Trusts, funds and similar financial entities
+  - "64.9"   # Other financial service activities
+  - "65"     # Insurance, reinsurance and pension funding (all)
+  - "66"     # Activities auxiliary to financial services (all)
+  - "69.1"   # Legal activities
+  - "69.2"   # Accounting, bookkeeping, auditing & tax consultancy
+  - "70.2"   # Management consultancy activities
+
+# Geographic areas to include
+geography:
+  countries: true    # England, Scotland, Wales, Northern Ireland
+  regions: true      # Government Office Regions (London, South East, etc.)
+
+# How many years of data to fetch (counting back from the most recent available)
+years: 10
+
+# Manual data sources (spreadsheets you download yourself from ONS, etc.)
+# Drop .csv or .xlsx files into the manual_data/ folder and they will be
+# automatically loaded and charted alongside the NOMIS data.
+manual_sources:
+  enabled: true
+  folder: "manual_data"
